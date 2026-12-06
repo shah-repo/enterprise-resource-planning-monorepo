@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Search, UserRound, Filter, MoreHorizontal, Edit2, Trash2, Eye, ArrowLeft, Plus, ChevronLeft, ChevronRight, CheckCircle, XCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import employeeServices from '../services/employeeService';
 import EditEmployeeModal from '../Components/Employes/EditEmployeeModal';
 import CreateEmployeeModal from '../Components/Employes/CreateEmployeeModal';
@@ -9,6 +9,7 @@ import logService from '../services/logService';
 
 export default function EmployeeManagement() {
 const { user } = useAuth();
+const navigate = useNavigate();
 
 // Access Denied Component
 const AccessDenied = ({ user }) => {
@@ -251,6 +252,12 @@ return (
                 className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg mb-2"
                 >
                 Refresh
+                </button>
+                <button
+                onClick={() => navigate('/leave-requests')}
+                className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg"
+                >
+                Manage Leave Requests
                 </button>
             </div>
             </div>
