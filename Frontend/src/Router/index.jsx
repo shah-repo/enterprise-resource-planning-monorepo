@@ -19,6 +19,7 @@ import ChatApp from '../pages/ChatApp';
 import AdminDashboard from '../pages/AdminDashboard';
 import SecurityDashboard from '../pages/SecurityDashboard';
 import EmployeeManagement from '../pages/EmployePage';
+import ManageLeaveRequestsPage from '../pages/ManageLeaveRequestsPage';
 import TaskManagement from '../pages/TaskManagementPage';
 import { CalendarProvider } from '../context/CalendarContext';
 import CalendarPage from '../pages/CalanderPage';
@@ -82,6 +83,7 @@ const AppRoutes = () => {
                   <Route path="/admin" element={<AdminDashboard />} />
                   <Route path="/security" element={<SecurityDashboard />} />
                   <Route path="/Employee" element={<EmployeeManagement />} />
+                  <Route path="/leave-requests" element={<ManageLeaveRequestsPage />} />
                   <Route path="/TaskManagement/:id" element={<TaskManagement />} />
                 </Route>
 
