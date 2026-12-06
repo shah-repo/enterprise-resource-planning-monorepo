@@ -46,6 +46,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/users/pending").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/users/{id}/approve").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/users/{id}/reject").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/hr/leaves").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/hr/leaves/{id}/approve").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/hr/leaves/{id}/reject").hasRole("ADMIN")
                 .requestMatchers("/api/alerts/**").hasRole("ADMIN")
 
                 // All other endpoints require authentication

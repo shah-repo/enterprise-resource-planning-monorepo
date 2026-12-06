@@ -16,11 +16,16 @@ public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
+    private final LeaveRequestService leaveRequestService;
 
     @Autowired
-    public EmployeeService(EmployeeRepository employeeRepository, EmployeeMapper employeeMapper) {
+    public EmployeeService(
+            EmployeeRepository employeeRepository,
+            EmployeeMapper employeeMapper,
+            LeaveRequestService leaveRequestService) {
         this.employeeRepository = employeeRepository;
         this.employeeMapper = employeeMapper;
+        this.leaveRequestService = leaveRequestService;
     }
 
     /**
@@ -60,7 +65,9 @@ public class EmployeeService {
      *
      * @return a list of employee data transfer objects
      */
+    @Transactional
     public List<EmployeeDTO> getAllEmployees() {
+        leaveRequestService.syncEmployeeLeaveStatusesForToday();
         List<Employee> employees = employeeRepository.findAll();
         return employees.stream()
                 .map(employeeMapper::toDto)
@@ -98,7 +105,9 @@ public class EmployeeService {
      * @param status the status of the employees to retrieve
      * @return a list of employee data transfer objects
      */
+    @Transactional
     public List<EmployeeDTO> getEmployeesByStatus(EmployeeStatus status) {
+        leaveRequestService.syncEmployeeLeaveStatusesForToday();
         List<Employee> employees = employeeRepository.findByStatus(status);
         return employees.stream()
                 .map(employeeMapper::toDto)

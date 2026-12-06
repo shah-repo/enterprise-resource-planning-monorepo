@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   User,
   Mail,
@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Edit2,
   Calendar,
+  CalendarOff,
   Bell,
   ArrowLeft,
 } from "lucide-react";
@@ -20,11 +21,13 @@ import LoadingSpinner from "../Components/Common/LoadingSpinner";
 import EditAccountDetails from "../Components/Account/EditAccountDetails";
 import AllTasksView from "../Components/Account/AllTasksView";
 import TaskDetailView from "../Components/Account/TaskDetailView";
+import LeaveSection from "../Components/Account/LeaveSection";
 
 const AccountPage = () => {
   const { user: authUser } = useAuth();
   const { showSuccessToast, showErrorToast } = useToast();
   const navigate = useNavigate();
+  const leaveSectionRef = useRef(null);
 
   // Add state to track the current view
   const [currentView, setCurrentView] = useState("main"); // main, editAccount, allTasks, taskDetail
@@ -393,6 +396,19 @@ const AccountPage = () => {
                     </div>
                     <span className="ml-3 text-slate-600">Calendar</span>
                   </Link>
+                  <div
+                    onClick={() =>
+                      leaveSectionRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                      })
+                    }
+                    className="flex items-center p-2 hover:bg-slate-50 rounded cursor-pointer transition-colors duration-150"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white">
+                      <CalendarOff size={16} />
+                    </div>
+                    <span className="ml-3 text-slate-600">Leave Requests</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -456,6 +472,9 @@ const AccountPage = () => {
                 </div>
               </div>
             </div>
+
+            {/* Leave Requests section */}
+            <LeaveSection sectionRef={leaveSectionRef} />
 
             {/* Upcoming Events card */}
             <div className="bg-white rounded-lg shadow-sm p-6 mb-6 hover:shadow-md transition-shadow duration-300">

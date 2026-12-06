@@ -1,6 +1,7 @@
 package com.secureops.service;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Date;
 
 import org.slf4j.Logger;
@@ -142,6 +143,51 @@ public class EmailService {
     public void sendPasswordResetEmail(String to, String fullName, String password) {
         logger.debug("Legacy password reset email method called for user: {}", maskEmail(to));
         sendNewPasswordEmail(to, fullName, password);
+    }
+
+    public void sendLeaveStatusEmail(
+            String to,
+            String employeeName,
+            String leaveType,
+            LocalDate startDate,
+            LocalDate endDate,
+            String status,
+            String adminRemark) {
+        logger.debug("Preparing leave status notification email for user: {}, status: {}", maskEmail(to), status);
+
+        try {
+            String formattedStatus = "APPROVED".equalsIgnoreCase(status) ? "Approved" : "Rejected";
+            String formattedType = leaveType != null && !leaveType.isEmpty()
+                    ? leaveType.substring(0, 1).toUpperCase() + leaveType.substring(1).toLowerCase()
+                    : "Leave";
+
+            StringBuilder body = new StringBuilder();
+            body.append("Hello ").append(employeeName != null ? employeeName : "Employee").append(",\n\n")
+                .append("Your leave request has been ").append(formattedStatus.toLowerCase()).append(" by an administrator.\n\n")
+                .append("Leave Details:\n")
+                .append("Type: ").append(formattedType).append(" Leave\n")
+                .append("Start Date: ").append(startDate).append("\n")
+                .append("End Date: ").append(endDate).append("\n")
+                .append("Status: ").append(formattedStatus).append("\n");
+
+            if (adminRemark != null && !adminRemark.trim().isEmpty()) {
+                body.append("Admin Remark: ").append(adminRemark.trim()).append("\n");
+            }
+
+            body.append("\nYou can view the updated status in your Account Details section.\n\n")
+                .append("Regards,\n").append(companyName).append(" HR Team");
+
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setTo(to);
+            message.setSubject("Leave Request " + formattedStatus + " - " + formattedType + " Leave");
+            message.setText(body.toString());
+
+            mailSender.send(message);
+            logger.info("Leave status ({}) email sent successfully to: {}", formattedStatus, maskEmail(to));
+        } catch (MailException e) {
+            logger.error("Failed to send leave status email to: {}", maskEmail(to), e);
+            throw e;
+        }
     }
     
     /**
